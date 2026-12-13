@@ -7,22 +7,35 @@ export const projectStatusSchema = z.enum([
   "archived",
 ]);
 
+// export const createProjectSchema = z
+//   .object({
+//     name: z.string().trim().min(3).max(100),
+//     description: z.string().trim().max(2000).optional(),
+//   })
+//   .strict();
+
+// export const updateProjectSchema = createProjectSchema
+//   .extend({
+//     status: projectStatusSchema,
+//   })
+//   .partial()
+//   .refine((data) => Object.keys(data).length > 0, {
+//     message: "At least one field must be provided",
+//   });
 export const createProjectSchema = z
   .object({
     name: z.string().trim().min(3).max(100),
     description: z.string().trim().max(2000).optional(),
+    status: projectStatusSchema.optional(),
   })
   .strict();
 
 export const updateProjectSchema = createProjectSchema
-  .extend({
-    status: projectStatusSchema,
-  })
   .partial()
+  .strict()
   .refine((data) => Object.keys(data).length > 0, {
     message: "At least one field must be provided",
   });
-
 export const projectQuerySchema = z.object({
   search: z.string().trim().max(100).optional(),
   status: projectStatusSchema.optional(),

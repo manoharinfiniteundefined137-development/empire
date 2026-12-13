@@ -1,5 +1,6 @@
 import app from "./app.js";
 import { env } from "./config/env.js";
+import { logger } from "./config/logger.js";
 
 const server = app.listen(env.PORT, "127.0.0.1", () => {
   console.log("--------------------------------");
@@ -14,18 +15,48 @@ server.on("error", (error) => {
   process.exitCode = 1;
 });
 
+let isShuttingDown = false;
+
 function shutdown(signal: string) {
-  console.log(`${signal} received. Shutting down...`);
+  if (isShuttingDown) {
+    return;
+  }
+
+  isShuttingDown = true;
+
+  logger.info({ signal }, "Graceful shutdown initiated");
+
+  const forceShutdown = setTimeout(() => {
+    logger.error("Graceful shutdown timed out");
+
+    process.exit(1);
+  }, 10_000);
+
+  forceShutdown.unref();
 
   server.close((error) => {
+    clearTimeout(forceShutdown);
+
     if (error) {
-      console.error("Shutdown failed:", error);
+      logger.error({ err: error }, "Server shutdown failed");
+
       process.exitCode = 1;
-    } else {
-      console.log("HTTP server closed");
+      return;
     }
+
+    logger.info("HTTP server closed successfully");
+
+    process.exitCode = 0;
   });
 }
+
+process.on("SIGINT", () => {
+  shutdown("SIGINT");
+});
+
+process.on("SIGTERM", () => {
+  shutdown("SIGTERM");
+});
 
 process.once("SIGINT", () => shutdown("SIGINT"));
 process.once("SIGTERM", () => shutdown("SIGTERM"));
