@@ -1,7 +1,7 @@
 import app from "./app.js";
 import { env } from "./config/env.js";
 import { logger } from "./config/logger.js";
-
+import { closeDatabasePool } from "./database/pool.js";
 const server = app.listen(env.PORT, "127.0.0.1", () => {
   console.log("--------------------------------");
   console.log("EMPIRE API is running");
@@ -35,18 +35,27 @@ function shutdown(signal: string) {
   forceShutdown.unref();
 
   server.close((error) => {
-    clearTimeout(forceShutdown);
+    void (async () => {
+      try {
+        if (error) {
+          throw error;
+        }
 
-    if (error) {
-      logger.error({ err: error }, "Server shutdown failed");
+        logger.info("HTTP server closed successfully");
 
-      process.exitCode = 1;
-      return;
-    }
+        await closeDatabasePool();
 
-    logger.info("HTTP server closed successfully");
+        logger.info("PostgreSQL connection pool closed");
 
-    process.exitCode = 0;
+        process.exitCode = 0;
+      } catch (shutdownError) {
+        logger.error({ err: shutdownError }, "Graceful shutdown failed");
+
+        process.exitCode = 1;
+      } finally {
+        clearTimeout(forceShutdown);
+      }
+    })();
   });
 }
 

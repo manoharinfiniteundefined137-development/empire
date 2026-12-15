@@ -26,3 +26,6 @@ Thumbs.db
 
 coverage/
 .next/
+
+# Local infrastructure secrets
+infrastructure/docker/.env
