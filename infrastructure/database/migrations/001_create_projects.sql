@@ -1,4 +1,4 @@
-BEGIN;
+-- BEGIN;
 
 CREATE TABLE projects (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -26,4 +26,4 @@ CREATE INDEX idx_projects_status
 CREATE INDEX idx_projects_created_at
     ON projects (created_at DESC, id DESC);
 
-COMMIT;
+-- COMMIT;

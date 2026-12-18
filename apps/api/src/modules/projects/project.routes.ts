@@ -1,17 +1,50 @@
 import { Router } from "express";
 
-import * as projectController from "./project.controller.js";
+import type { Request, Response, NextFunction, RequestHandler } from "express";
 
-const router = Router();
+import { getDatabasePool } from "../../database/pool.js";
 
-router.get("/", projectController.getProjects);
+import { ProjectController } from "./project.controller.js";
 
-router.post("/", projectController.createProject);
+import { ProjectService } from "./project.service.js";
 
-router.get("/:id", projectController.getProjectById);
+import type { ProjectRepository } from "./repositories/project.repository.js";
 
-router.patch("/:id", projectController.updateProject);
+import { PostgresProjectRepository } from "./repositories/postgres-project.repository.js";
 
-router.delete("/:id", projectController.deleteProject);
+import { MemoryProjectRepository } from "./repositories/memory-project.repository.js";
 
-export default router;
+type AsyncHandler = (req: Request, res: Response) => Promise<void>;
+
+function asyncHandler(handler: AsyncHandler): RequestHandler {
+  return (req: Request, res: Response, next: NextFunction) => {
+    void handler(req, res).catch(next);
+  };
+}
+
+export function createProjectRouter(repository: ProjectRepository): Router {
+  const router = Router();
+
+  const service = new ProjectService(repository);
+
+  const controller = new ProjectController(service);
+
+  router.get("/", asyncHandler(controller.getProjects));
+
+  router.post("/", asyncHandler(controller.createProject));
+
+  router.get("/:id", asyncHandler(controller.getProjectById));
+
+  router.patch("/:id", asyncHandler(controller.updateProject));
+
+  router.delete("/:id", asyncHandler(controller.deleteProject));
+
+  return router;
+}
+
+const repository: ProjectRepository =
+  process.env.NODE_ENV === "test"
+    ? new MemoryProjectRepository()
+    : new PostgresProjectRepository(getDatabasePool);
+
+export default createProjectRouter(repository);

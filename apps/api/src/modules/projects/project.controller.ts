@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+
 import { z } from "zod";
 
 import {
@@ -7,61 +8,66 @@ import {
   projectQuerySchema,
 } from "./project.schema.js";
 
-import * as projectService from "./project.service.js";
+import type { ProjectService } from "./project.service.js";
 
 const projectIdSchema = z.string().uuid();
 
-export function getProjects(req: Request, res: Response) {
-  const query = projectQuerySchema.parse(req.query);
+export class ProjectController {
+  constructor(private readonly service: ProjectService) {}
 
-  const result = projectService.getProjects(query);
+  getProjects = async (req: Request, res: Response): Promise<void> => {
+    const query = projectQuerySchema.parse(req.query);
 
-  return res.status(200).json({
-    success: true,
-    ...result,
-  });
-}
+    const result = await this.service.getProjects(query);
 
-export function getProjectById(req: Request, res: Response) {
-  const id = projectIdSchema.parse(req.params.id);
+    res.status(200).json({
+      success: true,
+      ...result,
+    });
+  };
 
-  const project = projectService.getProjectById(id);
+  getProjectById = async (req: Request, res: Response): Promise<void> => {
+    const id = projectIdSchema.parse(req.params.id);
 
-  return res.status(200).json({
-    success: true,
-    data: project,
-  });
-}
+    const project = await this.service.getProjectById(id);
 
-export function createProject(req: Request, res: Response) {
-  const input = createProjectSchema.parse(req.body);
+    res.status(200).json({
+      success: true,
+      data: project,
+    });
+  };
 
-  const project = projectService.createProject(input);
+  createProject = async (req: Request, res: Response): Promise<void> => {
+    const input = createProjectSchema.parse(req.body);
 
-  res.location(`/api/v1/projects/${project.id}`);
+    const project = await this.service.createProject(input);
 
-  return res.status(201).json({
-    success: true,
-    data: project,
-  });
-}
+    res.location(`/api/v1/projects/${project.id}`);
 
-export function updateProject(req: Request, res: Response) {
-  const id = projectIdSchema.parse(req.params.id);
-  const input = updateProjectSchema.parse(req.body);
+    res.status(201).json({
+      success: true,
+      data: project,
+    });
+  };
 
-  const project = projectService.updateProject(id, input);
+  updateProject = async (req: Request, res: Response): Promise<void> => {
+    const id = projectIdSchema.parse(req.params.id);
 
-  return res.status(200).json({
-    success: true,
-    data: project,
-  });
-}
+    const input = updateProjectSchema.parse(req.body);
 
-export function deleteProject(req: Request, res: Response) {
-  const id = projectIdSchema.parse(req.params.id);
+    const project = await this.service.updateProject(id, input);
 
-  projectService.deleteProject(id);
+    res.status(200).json({
+      success: true,
+      data: project,
+    });
+  };
 
-  return res.status(204).send();
+  deleteProject = async (req: Request, res: Response): Promise<void> => {
+    const id = projectIdSchema.parse(req.params.id);
+
+    await this.service.deleteProject(id);
+
+    res.status(204).send();
+  };
 }
