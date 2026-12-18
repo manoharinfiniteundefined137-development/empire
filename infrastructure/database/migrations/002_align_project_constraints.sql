@@ -24,4 +24,4 @@ WHERE description IS NULL;
 
 ALTER TABLE public.projects
     ALTER COLUMN description SET DEFAULT '',
-    ALTER COLUMN description SET NOT NULL;  
+    ALTER COLUMN description SET NOT NULL;
