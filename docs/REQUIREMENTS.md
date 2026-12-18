@@ -1,0 +1,2 @@
+# Requirements
+Confirmed current scope: project CRUD, filtering, search, pagination, validation, persistence, health/readiness and API documentation. Planned scope: enterprise dashboard, authentication, RBAC, multi-tenancy, resource management, AI workflows. Detailed business requirements and acceptance criteria must be confirmed before implementing each module. Non-functional goals: security, accessibility, reliability, maintainability, testing and observability.

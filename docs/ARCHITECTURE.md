@@ -1,0 +1,2 @@
+# Architecture
+Client → Express middleware → router → controller → service → repository interface → PostgreSQL repository → connection pool → PostgreSQL. In-memory repository for HTTP tests. Dedicated empire_test_db for SQL integration tests. Migration runner tracks checksums and uses advisory locks. API mounts projects at /api/v1/projects, health at /health, system router at root, Swagger in non-production. Server binds to 127.0.0.1. Frontend and workspace architecture are planned, not yet implemented.

@@ -1,0 +1,11 @@
+# Technical debt
+- P1: migration 002 checksum mismatch; recover exact applied source, compare both databases; do not overwrite checksum.
+- P1: baseline checks table existence only; verify expected schema before recording.
+- P2: default test discovery includes DB tests; separate configurations.
+- P2: concurrent DB test runs can interfere; serialize or isolate.
+- P2: readiness schema verification reported incomplete; inspect latest system.routes.ts.
+- P2: OpenAPI missing readiness and validation constraints.
+- P2: Docker CLI unavailable; native PostgreSQL works.
+- P2: db:check prints project data; replace with non-sensitive summary.
+- P3: SQL/JS Unicode length and trim semantics differ.
+- Pending: graceful signal shutdown runtime verification, coverage improvements, root package ownership review.

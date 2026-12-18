@@ -1,0 +1,2 @@
+# Learning tracker
+Topics introduced: Node HTTP, Express middleware, TypeScript, validation, error handling, API tests, PostgreSQL pools, migrations, repository pattern, dependency injection, parameterized SQL, repeatable-read transactions, graceful shutdown. Understanding not independently assessed. Next: migration immutability, test isolation, readiness vs liveness, OpenAPI, npm workspaces, Next.js architecture. Record exercises and interview explanations as completed.

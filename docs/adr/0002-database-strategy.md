@@ -1,0 +1,2 @@
+# ADR 0002 — PostgreSQL persistence
+Status: implemented, stabilization pending (retrospective). Use pg connection pool, parameterized SQL, versioned migrations and a dedicated test database. In-memory repository for isolated HTTP tests. Migration files are immutable after application. Current checksum mismatch must be resolved before new migrations. Custom runner is a learning choice; evaluate established tooling later.

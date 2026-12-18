@@ -1,0 +1,2 @@
+# EMPIRE — Project context
+Build an enterprise full stack application while learning engineering concepts in parallel. Use implementation, explanation, tests, debugging and Git checkpoints. Windows PowerShell, VS Code, GitHub Copilot. Backend: Express, TypeScript, PostgreSQL, Zod, Vitest. Planned frontend: Next.js, TypeScript, Tailwind, TanStack Query, Zustand, React Hook Form. Future AI integrations are planned, not implemented. Preserve existing API contracts and never expose secrets. Consult repository code for current truth.
