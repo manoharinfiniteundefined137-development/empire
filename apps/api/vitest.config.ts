@@ -4,8 +4,7 @@ export default defineConfig({
   test: {
     environment: "node",
 
-    include: ["tests/**/*.test.ts"],
-
+    include: ["tests/integration/**/*.test.ts", "tests/unit/**/*.test.ts"],
     clearMocks: true,
     restoreMocks: true,
 

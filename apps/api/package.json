@@ -14,7 +14,8 @@
     "db:check": "tsx src/database/check.ts",
     "db:migrate": "tsx src/database/migrate.ts",
     "db:seed": "tsx src/database/seed.ts",
-    "test:db": "vitest run --config vitest.database.config.ts"
+    "test:db": "vitest run --config vitest.database.config.ts",
+    "test:all": "npm test && npm run test:db"
   },
   "keywords": [],
   "type": "module",
