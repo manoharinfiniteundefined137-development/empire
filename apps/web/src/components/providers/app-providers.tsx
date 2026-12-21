@@ -3,15 +3,12 @@
 import type { ReactNode } from "react";
 
 import { ThemeProvider } from "./theme-provider";
+import { QueryProvider } from "./query-provider";
 
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-type AppProvidersProps = {
-  children: ReactNode;
-};
-
-export function AppProviders({ children }: AppProvidersProps) {
+export function AppProviders({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider
       attribute="class"
@@ -19,11 +16,13 @@ export function AppProviders({ children }: AppProvidersProps) {
       enableSystem
       disableTransitionOnChange
     >
-      <TooltipProvider>
-        {children}
+      <QueryProvider>
+        <TooltipProvider>
+          {children}
 
-        <Toaster position="top-right" richColors closeButton />
-      </TooltipProvider>
+          <Toaster position="top-right" richColors closeButton />
+        </TooltipProvider>
+      </QueryProvider>
     </ThemeProvider>
   );
 }
