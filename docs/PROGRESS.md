@@ -32,3 +32,17 @@ Pending:
 - Milestone 05.3 enterprise application shell.
 - Milestone 05.14 npm workspace configuration.
 - Deferred Milestone 4C backend stabilization.
+
+## Batch A — Milestones 05.3–05.6
+
+- GitHub remote repository established.
+- Enterprise application shell implemented.
+- Responsive desktop and mobile navigation.
+- Typed API client with runtime validation.
+- Next.js same-origin API boundary.
+- TanStack Query server-state management.
+- PostgreSQL-backed project listing.
+- Loading, error and recovery states.
+- Frontend and backend verification completed.
+
+Next: Batch B — Milestones 05.7–05.9.
