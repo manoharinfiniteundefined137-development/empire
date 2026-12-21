@@ -46,3 +46,26 @@ Pending:
 - Frontend and backend verification completed.
 
 Next: Batch B — Milestones 05.7–05.9.
+
+## Milestone 05 - Batch A completed
+
+Completed sections: 05.3-05.6.
+
+- Responsive application shell and navigation.
+- Typed HTTP client with runtime validation.
+- Next.js server-side API boundary.
+- TanStack Query infrastructure.
+- Live PostgreSQL-backed project listing.
+- Loading, error, empty and refresh states.
+
+Verification:
+
+- Frontend typecheck, ESLint and build passed.
+- Backend typecheck, build and 23 HTTP tests passed.
+- Browser responsiveness and API recovery verified.
+- Database integration tests were not rerun.
+
+GitHub PR #1 merged.
+Verified main checkpoint: c566b7c.
+
+Next: Batch B - Enterprise Project Management.
