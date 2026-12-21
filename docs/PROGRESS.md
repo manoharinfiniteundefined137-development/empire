@@ -13,3 +13,22 @@ Checkpoint: master 5df4d6f (user-reported commit). Copilot audit: typecheck/buil
 
 Milestone 4C stabilization has been deferred.
 Its unresolved tasks remain in TECHNICAL_DEBT.md.
+
+## Milestone 05.2 — Enterprise Design System
+
+- shadcn/ui initialized.
+- Tailwind CSS semantic design tokens configured.
+- Reusable UI component primitives installed.
+- Light, dark and system themes implemented.
+- ThemeProvider and AppProviders established.
+- PageHeader, StatusBadge, EmptyState and LoadingState implemented.
+- Existing dashboard and API status migrated to shared components.
+- Design system playground implemented.
+- Dialog, dropdown and toast interactions verified.
+- Typecheck, ESLint and production build passed.
+
+Pending:
+
+- Milestone 05.3 enterprise application shell.
+- Milestone 05.14 npm workspace configuration.
+- Deferred Milestone 4C backend stabilization.

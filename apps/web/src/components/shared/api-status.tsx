@@ -1,6 +1,12 @@
 import { CheckCircle2, CircleAlert } from "lucide-react";
 
+import { Card, CardContent } from "@/components/ui/card";
+
+import { StatusBadge } from "@/components/shared/status-badge";
+
 import type { ApiHealth } from "@/lib/api/health";
+
+import { cn } from "@/lib/utils";
 
 type ApiStatusProps = {
   health: ApiHealth;
@@ -12,36 +18,34 @@ export function ApiStatus({ health }: ApiStatusProps) {
   const Icon = isHealthy ? CheckCircle2 : CircleAlert;
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <div className="flex items-center gap-3">
-        <div
-          className={`rounded-lg p-3 ${
-            isHealthy
-              ? "bg-emerald-50 text-emerald-600"
-              : "bg-amber-50 text-amber-600"
-          }`}
-        >
-          <Icon className="h-6 w-6" aria-hidden="true" />
+    <Card>
+      <CardContent className="space-y-5 py-6">
+        <div className="flex items-center gap-3">
+          <div
+            className={cn(
+              "rounded-lg p-3",
+              isHealthy
+                ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
+                : "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
+            )}
+          >
+            <Icon className="size-6" aria-hidden="true" />
+          </div>
+
+          <div>
+            <h2 className="font-semibold">Backend API</h2>
+
+            <p className="text-sm text-muted-foreground">{health.message}</p>
+          </div>
         </div>
 
-        <div>
-          <h2 className="font-semibold text-slate-900">Backend API</h2>
-
-          <p className="text-sm text-slate-500">{health.message}</p>
+        <div className="border-t pt-4">
+          <StatusBadge
+            label={isHealthy ? "Operational" : "Unavailable"}
+            tone={isHealthy ? "success" : "warning"}
+          />
         </div>
-      </div>
-
-      <div className="mt-5 border-t border-slate-100 pt-4">
-        <span
-          className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${
-            isHealthy
-              ? "bg-emerald-100 text-emerald-700"
-              : "bg-amber-100 text-amber-700"
-          }`}
-        >
-          {isHealthy ? "Operational" : "Unavailable"}
-        </span>
-      </div>
-    </section>
+      </CardContent>
+    </Card>
   );
 }

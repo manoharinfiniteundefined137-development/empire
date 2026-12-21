@@ -2,6 +2,9 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { Database, Layers3, Server } from "lucide-react";
 
+import { Card, CardContent } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { PageHeader } from "@/components/shared/page-header";
 import { ApiStatus } from "@/components/shared/api-status";
 import { getApiHealth } from "@/lib/api/health";
 
@@ -35,12 +38,14 @@ async function ApiStatusSection() {
 
 function ApiStatusFallback() {
   return (
-    <div
-      className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500 shadow-sm"
-      role="status"
-      aria-live="polite"
-    >
-      Checking Express API status...
+    <div role="status" aria-live="polite">
+      <Card>
+        <CardContent className="space-y-2 py-4">
+          <Skeleton className="h-4 w-32" />
+          <Skeleton className="h-4 w-56" />
+          <span className="sr-only">Checking Express API status...</span>
+        </CardContent>
+      </Card>
     </div>
   );
 }
@@ -48,49 +53,31 @@ function ApiStatusFallback() {
 export default function DashboardPage() {
   return (
     <div className="space-y-8">
-      <section>
-        <p className="mb-2 text-sm font-medium text-indigo-600">
-          WORKSPACE OVERVIEW
-        </p>
-
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-          Welcome to EMPIRE
-        </h1>
-
-        <p className="mt-2 text-slate-600">
-          Manage projects, people, resources and intelligent workflows from one
-          workspace.
-        </p>
-      </section>
+      <PageHeader
+        title="Welcome to EMPIRE"
+        description="Manage projects, people, resources and intelligent workflows from one workspace."
+      />
 
       <Suspense fallback={<ApiStatusFallback />}>
         <ApiStatusSection />
       </Suspense>
 
-      <section>
-        <h2 className="mb-4 text-lg font-semibold text-slate-900">
-          Application architecture
-        </h2>
+      <section className="space-y-4">
+        <h2 className="text-lg font-semibold">Application architecture</h2>
 
         <div className="grid gap-4 md:grid-cols-3">
           {technologies.map(({ name, technology, description, icon: Icon }) => (
-            <article
-              key={name}
-              className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
-            >
-              <Icon
-                className="mb-4 h-6 w-6 text-indigo-600"
-                aria-hidden="true"
-              />
+            <Card key={name}>
+              <CardContent className="space-y-3 py-6">
+                <Icon className="size-6 text-primary" aria-hidden="true" />
 
-              <p className="text-sm text-slate-500">{name}</p>
+                <p className="text-sm text-muted-foreground">{name}</p>
 
-              <h3 className="mt-1 font-semibold text-slate-900">
-                {technology}
-              </h3>
+                <h3 className="font-semibold">{technology}</h3>
 
-              <p className="mt-2 text-sm text-slate-600">{description}</p>
-            </article>
+                <p className="text-sm text-muted-foreground">{description}</p>
+              </CardContent>
+            </Card>
           ))}
         </div>
       </section>
