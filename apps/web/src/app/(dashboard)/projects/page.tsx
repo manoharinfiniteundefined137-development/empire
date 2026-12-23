@@ -1,8 +1,8 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 
-import { PageHeader } from "@/components/shared/page-header";
-
 import { ProjectList } from "@/features/projects/components/project-list";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -10,13 +10,15 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div className="space-y-8">
-      <PageHeader
-        title="Projects"
-        description="View project records from the EMPIRE enterprise workspace."
-      />
-
+    <Suspense
+      fallback={
+        <div role="status" aria-busy="true" aria-label="Loading projects">
+          <Skeleton className="mb-5 h-16 w-full" />
+          <Skeleton className="h-56 w-full" />
+        </div>
+      }
+    >
       <ProjectList />
-    </div>
+    </Suspense>
   );
 }

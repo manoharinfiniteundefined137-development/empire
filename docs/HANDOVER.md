@@ -28,31 +28,49 @@ Milestone 05 - Enterprise Frontend Development.
 - 05.4 - Typed API client and Next.js API boundary
 - 05.5 - TanStack Query infrastructure
 - 05.6 - Live PostgreSQL-backed project listing
+- 05.7 - Project CRUD proxy, typed API and query mutations
+- 05.8 - Enterprise forms, detail view and delete confirmation
+- 05.9 - URL-backed, server-paginated project management table
 
-## Latest verification
+## Latest verification — 2026-12-21
 
-- Frontend typecheck, ESLint and production build passed.
-- Backend typecheck and build passed.
-- 23 backend HTTP tests passed.
-- Live project listing and responsive layouts verified.
-- Backend outage, recovery and background refresh verified.
-- Database integration suite was not rerun in Batch A.
+- Frontend typecheck and production build passed.
+- ESLint completed with zero errors and one React Compiler warning for
+  TanStack Table's `useReactTable`.
+- Backend typecheck/build and 23 normal HTTP tests passed sequentially.
+- Project proxy validation and CRUD statuses, cancellation, timeout,
+  same-origin rejection and bodyless delete were checked with a loopback
+  in-memory Express-contract mock.
+- Browser-tested search/status filters, pagination/history, invalid URL
+  recovery, mobile overflow containment at 320px, duplicate submission,
+  mutation failure/value retention, skip navigation and dialog focus.
+- Browser delete/focus checks changed only the temporary in-memory mock data.
+- Browser verification with the upstream process stopped/restarted and
+  list-level outage recovery was not completed; proxy failure handling was
+  checked using controlled upstream responses.
+- No PostgreSQL data or database tests were used for Batch B.
+- Production build still reports the existing multiple-lockfile workspace-root
+  inference warning.
 
 ## Current implementation
 
-Batch B - Enterprise Project Management.
+Batch B implementation is complete:
 
 - 05.7 - Project CRUD and query mutations
 - 05.8 - Enterprise forms and validation
 - 05.9 - Data tables, search, filtering and pagination
 
-## Known issues
+Before continuing, consult ROADMAP.md for the next milestone.
 
-- Caller cancellation incorrectly classified as HTTP 500.
-- Health API bypasses shared server environment validation.
-- Main content keyboard skip link is missing.
+## Known limitations
 
-Resolve these issues during Batch B.
+- The project mutation API has same-origin checks but no authentication or
+  authorization. Keep development servers loopback-bound; do not expose the
+  unauthenticated API publicly.
+- The React Compiler reports TanStack Table's `useReactTable` as an
+  incompatible library and skips its memoization.
+- Next.js warns about multiple lockfiles when inferring the workspace root.
+  Milestone 05.14 remains responsible for package ownership/workspace decisions.
 
 ## Deferred work
 
@@ -60,12 +78,14 @@ Resolve these issues during Batch B.
   recorded in TECHNICAL_DEBT.md.
 - Milestone 05.14: root package ownership and lockfile-root
   warnings.
-- Formal frontend accessibility and end-to-end test coverage
-  remain pending.
+- Persistent PostgreSQL CRUD verification and formal frontend
+  accessibility/end-to-end test coverage remain pending.
 
 ## Development principles
 
-- Continue from the latest verified Git checkpoint.
+- Current branch: `feat/web-project-management`.
+- Latest base checkpoint: `c566b7c`; Batch A implementation: `4206eed`.
+- Continue from the current worktree without discarding existing user changes.
 - Preserve the complete enterprise roadmap.
 - Implement features and learn concepts in parallel.
 - Use exact file paths, complete code and verification steps.

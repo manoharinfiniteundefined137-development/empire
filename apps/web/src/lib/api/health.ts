@@ -1,3 +1,5 @@
+import { getServerEnv } from "@/config/server-env";
+
 export type ApiHealth = {
   status: "healthy" | "unavailable";
   message: string;
@@ -5,13 +7,9 @@ export type ApiHealth = {
 
 export async function getApiHealth(): Promise<ApiHealth> {
   try {
-    const baseUrl = process.env.API_BASE_URL;
+    const { API_BASE_URL } = getServerEnv();
 
-    if (!baseUrl) {
-      throw new Error("API_BASE_URL is not configured");
-    }
-
-    const response = await fetch(new URL("/health", baseUrl), {
+    const response = await fetch(new URL("/health", API_BASE_URL), {
       method: "GET",
       cache: "no-store",
       headers: {
