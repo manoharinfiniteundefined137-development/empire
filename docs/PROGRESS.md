@@ -46,3 +46,76 @@ Pending:
 - Frontend and backend verification completed.
 
 Next: Batch B — Milestones 05.7–05.9.
+
+## Milestone 05 - Batch A completed
+
+Completed sections: 05.3-05.6.
+
+- Responsive application shell and navigation.
+- Typed HTTP client with runtime validation.
+- Next.js server-side API boundary.
+- TanStack Query infrastructure.
+- Live PostgreSQL-backed project listing.
+- Loading, error, empty and refresh states.
+
+Verification:
+
+- Frontend typecheck, ESLint and build passed.
+- Backend typecheck, build and 23 HTTP tests passed.
+- Browser responsiveness and API recovery verified.
+- Database integration tests were not rerun.
+
+GitHub PR #1 merged.
+Verified main checkpoint: c566b7c.
+
+Batch B implementation completed; see the verified status below.
+
+## Batch B — Milestones 05.7–05.9 (2026-12-21)
+
+- Added validated same-origin Next.js proxy handlers for project list, create,
+  detail, update and delete operations, aligned with the existing Express
+  contract. Added cancellation handling, safe error responses and bodyless
+  `204` handling.
+- Added typed CRUD API methods, project query-key factories, TanStack Query
+  hooks and mutation invalidation without optimistic updates or retries.
+- Added accessible create/edit forms, project details and delete confirmation
+  dialogs, plus a server-paginated project table with URL-backed search,
+  status, page and page-size state.
+- Added skip-link and dialog focus restoration, including a safe list focus
+  target after a row is deleted.
+- Kept backend implementation, migrations, database schemas and database
+  records unchanged. Browser CRUD checks used the loopback in-memory API mock,
+  not PostgreSQL.
+
+Verification:
+
+- `npm run typecheck` passed from `apps/web`.
+- `npx eslint .` passed with zero errors and one
+  `react-hooks/incompatible-library` warning at TanStack Table's
+  `useReactTable`.
+- `npm run build` passed. Next.js still warns that it inferred the workspace
+  root from the root lockfile while an additional `apps/web/package-lock.json`
+  exists; npm workspace/root ownership was not changed.
+- Backend typecheck and build passed; 23 normal HTTP tests passed sequentially.
+  Database tests were not run.
+- Proxy checks against a loopback in-memory Express-contract mock covered
+  request validation, same-origin rejection, CRUD statuses, invalid upstream
+  payloads, sanitized errors, timeout, cancellation and bodyless `204`.
+- Browser checks covered project listing and edit/create interactions, search,
+  status filtering, page navigation and browser history, invalid URL recovery,
+  320px layout containment, mutation failure/value retention, duplicate-submit
+  prevention, keyboard skip navigation, dialog focus restoration, and delete
+  confirmation/focus after a row disappears.
+- A browser session with the upstream API process stopped/restarted and
+  list-level outage recovery was not completed; proxy timeout and upstream
+  failure behavior were exercised with controlled responses instead.
+- No PostgreSQL-backed persistent CRUD session was run. Use a uniquely named
+  disposable project for any later manual persistence check.
+
+Remaining limitations:
+
+- The project mutation API has same-origin checks but no authentication or
+  authorization. Keep the development servers bound to loopback and do not
+  expose this API publicly.
+- Milestone 4C backend stabilization remains deferred; Milestone 05.14 and the
+  lockfile-root warning remain separate work.

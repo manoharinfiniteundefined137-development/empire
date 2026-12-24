@@ -29,6 +29,13 @@ export function AppShell({ children }: AppShellProps) {
 
   return (
     <div className="flex min-h-screen bg-background">
+      <a
+        href="#main-content"
+        className="fixed left-4 top-4 z-[100] -translate-y-20 rounded-md bg-primary px-4 py-2 text-primary-foreground shadow transition-transform focus:translate-y-0 focus-visible:outline-none"
+      >
+        Skip to main content
+      </a>
+
       <aside
         id="desktop-sidebar"
         className={cn(
@@ -71,7 +78,11 @@ export function AppShell({ children }: AppShellProps) {
           }
         />
 
-        <main id="main-content" className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8"
+        >
           {children}
         </main>
       </div>
