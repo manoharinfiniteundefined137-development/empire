@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   Palette,
   Building2,
+  Settings,
 } from "lucide-react";
 
 import type { LucideIcon } from "lucide-react";
@@ -123,6 +124,12 @@ export const navigationItems: NavigationItem[] = [
     href: "/administration",
     icon: ShieldCheck,
     implemented: false,
+  },
+  {
+    title: "Settings",
+    href: "/settings",
+    icon: Settings,
+    implemented: true,
   },
   {
     title: "Design System",

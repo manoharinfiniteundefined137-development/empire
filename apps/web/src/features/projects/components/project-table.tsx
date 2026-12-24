@@ -30,8 +30,12 @@ import { ProjectDetailsDialog } from "./project-details-dialog";
 import { ProjectDialog } from "./project-dialog";
 import { ProjectFilters } from "./project-filters";
 import { createProjectColumns } from "./project-columns";
+import { useWorkspaceStore } from "@/components/providers/workspace-provider";
+
+import { cn } from "@/lib/utils";
 
 export function ProjectTable() {
+  const tableDensity = useWorkspaceStore((state) => state.tableDensity);
   const projectFilters = useProjectFilters();
   const { filters, isValid } = projectFilters;
   const query = useProjects(filters, isValid);
@@ -305,7 +309,16 @@ export function ProjectTable() {
                 />
               ) : (
                 <div className="min-w-0 overflow-hidden rounded-lg border bg-card">
-                  <Table className="min-w-[760px]">
+                  <Table
+                    aria-label="Projects"
+                    className={cn(
+                      "min-w-[760px]",
+                      tableDensity === "compact"
+                        ? "[&_td]:py-1"
+                        : "[&_td]:py-3",
+                    )}
+                  >
+                    {" "}
                     <TableHeader>
                       {table.getHeaderGroups().map((headerGroup) => (
                         <TableRow key={headerGroup.id}>

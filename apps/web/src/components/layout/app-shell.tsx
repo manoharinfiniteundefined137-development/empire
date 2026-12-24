@@ -7,7 +7,7 @@ import { AppSidebar } from "./app-sidebar";
 import { AppHeader } from "./app-header";
 
 import { Button } from "@/components/ui/button";
-
+import { useWorkspaceStore } from "@/components/providers/workspace-provider";
 import {
   Sheet,
   SheetContent,
@@ -24,7 +24,9 @@ type AppShellProps = {
 };
 
 export function AppShell({ children }: AppShellProps) {
-  const [collapsed, setCollapsed] = useState(false);
+  const collapsed = useWorkspaceStore((state) => state.sidebarCollapsed);
+
+  const toggleSidebar = useWorkspaceStore((state) => state.toggleSidebar);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -49,7 +51,7 @@ export function AppShell({ children }: AppShellProps) {
       <div className="flex min-w-0 flex-1 flex-col">
         <AppHeader
           collapsed={collapsed}
-          onToggleSidebar={() => setCollapsed((previous) => !previous)}
+          onToggleSidebar={toggleSidebar}
           mobileNavigation={
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
