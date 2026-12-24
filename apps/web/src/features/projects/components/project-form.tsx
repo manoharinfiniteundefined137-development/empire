@@ -120,7 +120,9 @@ export function ProjectForm({
               <SelectTrigger
                 id="project-status"
                 aria-invalid={Boolean(statusError)}
-                aria-describedby={statusError ? "project-status-error" : undefined}
+                aria-describedby={
+                  statusError ? "project-status-error" : undefined
+                }
                 onBlur={field.onBlur}
                 ref={field.ref}
               >
@@ -156,7 +158,9 @@ export function ProjectForm({
               disabled={refreshing}
               onClick={onRefresh}
             >
-              {refreshing ? "Refreshing projects…" : "Refresh projects before retrying"}
+              {refreshing
+                ? "Refreshing projects…"
+                : "Refresh projects before retrying"}
             </Button>
           )}
         </div>
@@ -173,7 +177,12 @@ export function ProjectForm({
         </Button>
         <Button
           type="submit"
-          disabled={pending || (Boolean(project) && !hasChanges)}
+          disabled={
+            pending ||
+            refreshing ||
+            uncertainOutcome ||
+            (Boolean(project) && !hasChanges)
+          }
         >
           {pending
             ? "Saving…"

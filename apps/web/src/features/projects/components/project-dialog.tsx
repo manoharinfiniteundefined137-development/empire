@@ -38,13 +38,15 @@ function getSaveError(error: unknown): {
 } {
   if (error instanceof ApiError) {
     if (
+      error.status >= 500 ||
+      error.status === 408 ||
+      error.status === 499 ||
       error.code === "REQUEST_TIMEOUT" ||
-      error.code === "NETWORK_ERROR" ||
-      error.status === 504
+      error.code === "NETWORK_ERROR"
     ) {
       return {
         message:
-          "The save could not be confirmed. The server may have completed it; refresh the project list before submitting again.",
+          "The save could not be confirmed. The server may have completed it. Refresh the project list and verify the outcome before opening a new submission.",
         uncertain: true,
       };
     }
@@ -78,18 +80,15 @@ export function ProjectDialog({
     uncertain: boolean;
   } | null>(null);
   const [refreshing, setRefreshing] = useState(false);
-  const serverError =
-    failure?.sessionId === sessionId ? failure.message : null;
+  const serverError = failure?.sessionId === sessionId ? failure.message : null;
   const uncertainOutcome =
     failure?.sessionId === sessionId && failure.uncertain;
-  const pending =
-    mutations.create.isPending || mutations.update.isPending;
+  const pending = mutations.create.isPending || mutations.update.isPending;
 
   async function handleSubmit(input: CreateProjectInput) {
-    if (submissionLock.current) {
+    if (submissionLock.current || pending || uncertainOutcome || refreshing) {
       return;
     }
-
     submissionLock.current = true;
     setFailure(null);
 
@@ -134,30 +133,47 @@ export function ProjectDialog({
   }
 
   async function refreshProjects() {
+    if (refreshing) {
+      return;
+    }
+
     setRefreshing(true);
 
     try {
       const invalidations = [
-        queryClient.invalidateQueries({ queryKey: projectKeys.lists() }),
+        queryClient.invalidateQueries(
+          { queryKey: projectKeys.lists() },
+          { throwOnError: true },
+        ),
       ];
 
       if (project) {
         invalidations.push(
-          queryClient.invalidateQueries({
-            queryKey: projectKeys.detail(project.id),
-          }),
+          queryClient.invalidateQueries(
+            { queryKey: projectKeys.detail(project.id) },
+            { throwOnError: true },
+          ),
         );
       }
 
       await Promise.all(invalidations);
-      setFailure(null);
-      toast.info("Project data refreshed. Review it before submitting again.");
+
+      setFailure({
+        sessionId,
+        message:
+          "Refresh requested. Close this dialog and check the relevant project records before opening a new submission.",
+        uncertain: true,
+      });
+
+      toast.info("Check the project list before submitting again.");
     } catch {
       setFailure({
         sessionId,
-        message: "Could not refresh project data. Try again before resubmitting.",
+        message:
+          "Could not refresh project data. Try again before resubmitting.",
         uncertain: true,
       });
+
       toast.error("Could not refresh project data.");
     } finally {
       setRefreshing(false);

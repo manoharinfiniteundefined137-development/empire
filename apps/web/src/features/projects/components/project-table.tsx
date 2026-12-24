@@ -47,10 +47,11 @@ export function ProjectTable() {
   const listFocusRef = useRef<HTMLElement | null>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
+  const actionsDisabled = query.isPlaceholderData || query.isRefetchError;
   const columns = useMemo(
     () =>
       createProjectColumns({
-        disabled: query.isPlaceholderData,
+        disabled: actionsDisabled,
         onView: (project, trigger) => {
           returnFocusRef.current = trigger;
           setSelectedProject(project);
@@ -69,9 +70,9 @@ export function ProjectTable() {
           setDeleteOpen(true);
         },
       }),
-    [query.isPlaceholderData],
+    [actionsDisabled],
   );
-
+  // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
     data: projects,
     columns,
@@ -98,11 +99,7 @@ export function ProjectTable() {
   function handleDeleted() {
     setDeleteOpen(false);
 
-    if (
-      !query.isPlaceholderData &&
-      projects.length === 1 &&
-      filters.page > 1
-    ) {
+    if (!query.isPlaceholderData && projects.length === 1 && filters.page > 1) {
       projectFilters.setPage(filters.page - 1);
     }
   }
@@ -151,7 +148,11 @@ export function ProjectTable() {
             <p role="alert" className="text-sm text-destructive">
               The project URL contains invalid or unsupported filters.
             </p>
-            <Button type="button" variant="outline" onClick={projectFilters.reset}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={projectFilters.reset}
+            >
               Reset project filters
             </Button>
           </CardContent>
@@ -260,7 +261,10 @@ export function ProjectTable() {
           {response && !outOfRange && (
             <>
               {projects.length === 0 && query.isPlaceholderData ? (
-                <p role="status" className="rounded-lg border p-6 text-center text-sm text-muted-foreground">
+                <p
+                  role="status"
+                  className="rounded-lg border p-6 text-center text-sm text-muted-foreground"
+                >
                   Loading results for the selected filters…
                 </p>
               ) : projects.length === 0 ? (
